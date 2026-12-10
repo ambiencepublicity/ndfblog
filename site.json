@@ -5,7 +5,7 @@
   "url": "https://naijadailyfeed.com/",
   "analyticsId": "",
   "nav": [
-    { "label": "Home", "url": "/" }
+    { "label": "Home", "url": "https://naijadailyfeed.com/" }
   ],
   "footerText": ""
 }
