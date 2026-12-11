@@ -7,8 +7,6 @@ category: "Politics"
 featuredImage: https://cdn.vanguardngr.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-05-at-6.54.15-PM.jpeg
 ---
 
-# Makinde Urges Nigerians to Use PVCs to Vote Out APC in 2027
-
 Oyo State Governor Seyi Makinde has called on Nigerians to use their Permanent Voter Cards (PVCs) to remove the ruling All Progressives Congress (APC) from power in the January 16, 2027 presidential election, according to reports citing Vanguard[reference:0].
 
 Makinde, who is the presidential candidate of the Allied Peoples Movement (APM), made the appeal during the party’s North Central presidential rally held at the Muhammadu Buhari Civic Center in Lokoja, Kogi State, on Saturday. He told the crowd not to resort to violence but to rely on their voter cards to bring about a change of government. “Do not fight with anybody. Take your Permanent Voter Cards, PVCs. That is what you will use to send them back to Lagos,” he said[reference:2]. When he asked supporters where they wanted to send their political opponents, the crowd reportedly responded, “Send them back to Lagos!”[reference:3].
