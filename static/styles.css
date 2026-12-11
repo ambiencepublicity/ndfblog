@@ -263,7 +263,7 @@ input:focus-visible + .nav-toggle {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--mint-bright);
+  color: #17305e;
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -279,7 +279,7 @@ input:focus-visible + .nav-toggle {
   height: 2px;
   margin: 5px 0;
   border-radius: 2px;
-  background: var(--mint-bright);
+  background: #17305e;
   box-shadow: 0 0 8px rgba(52, 211, 153, 0.25);
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
