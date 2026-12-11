@@ -47,22 +47,26 @@
   {{/if}}
 
   <header class="masthead">
-    <div class="wrap">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" />
-      <label for="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
+  <div class="wrap">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" />
 
-      <a class="masthead-brand" href="/">{{ siteName }}</a>
-      {{#if tagline}}<p class="masthead-tagline">{{ tagline }}</p>{{/if}}
+    <label for="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
 
-      <nav class="masthead-nav">
-        {{ navLinks }}
-      </nav>
-    </div>
-  </header>
+    <a class="masthead-brand" href="/">{{ siteName }}</a>
+
+    {{#if tagline}}
+    <p class="masthead-tagline">{{ tagline }}</p>
+    {{/if}}
+
+    <nav class="masthead-nav">
+      {{ navLinks }}
+    </nav>
+  </div>
+</header>
 
   <main class="wrap">
     <div class="layout">
