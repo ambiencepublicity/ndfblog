@@ -1,29 +1,30 @@
 /* ============================================================
-   THEME 6D — "Cream Glass"
-   Cream background · glass cards · darker cream navbar
+   THEME 6E — "Cool Mist Glass"
+   Darker mist background · white cards · glass navbar
    Mint green · lilac · navy blue accents
-   Working CSS-only mobile menu + placeholder logo
+   Mobile menu on the right, visible hamburger icon
    ============================================================ */
 
 :root {
-  /* Cream / glass surfaces */
-  --cream-page-top: #fbf5ea;
-  --cream-page-bottom: #f3e8d8;
-  --cream-nav: rgba(238, 224, 202, 0.76);
-  --cream-nav-solid: rgba(238, 224, 202, 0.94);
-  --glass-card: rgba(255, 255, 255, 0.62);
-  --glass-card-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.58);
-  --glass-edge: rgba(105, 82, 55, 0.08);
+  /* Background / surfaces */
+  --page-top: #eef3f8;
+  --page-middle: #e3ebf3;
+  --page-bottom: #d8e3ef;
+
+  --nav-glass: rgba(219, 229, 239, 0.78);
+  --nav-glass-strong: rgba(226, 235, 243, 0.94);
+
+  --white: #ffffff;
+  --white-soft: #fbfdff;
 
   /* Text */
-  --ink: #162033;
+  --ink: #101828;
   --text: #334155;
-  --muted: #6f675b;
+  --muted: #667085;
 
   /* Borders */
-  --border: rgba(105, 82, 55, 0.12);
-  --border-soft: rgba(105, 82, 55, 0.08);
+  --border: #e3eaf2;
+  --border-soft: rgba(16, 24, 40, 0.08);
 
   /* Mint */
   --mint: #10b981;
@@ -50,15 +51,9 @@
   --radius-sm: 8px;
 
   /* Shadows */
-  --shadow-sm:
-    0 8px 22px rgba(88, 70, 48, 0.07),
-    inset 0 0 0 1px rgba(105, 82, 55, 0.05);
-  --shadow:
-    0 14px 34px rgba(88, 70, 48, 0.10),
-    inset 0 0 0 1px rgba(105, 82, 55, 0.06);
-  --shadow-hover:
-    0 18px 40px rgba(88, 70, 48, 0.14),
-    inset 0 0 0 1px rgba(105, 82, 55, 0.08);
+  --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.05);
+  --shadow: 0 10px 26px rgba(16, 24, 40, 0.08);
+  --shadow-hover: 0 14px 32px rgba(16, 24, 40, 0.12);
 
   /* Fonts */
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -106,12 +101,12 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 
-  background-color: var(--cream-page-bottom);
+  background-color: var(--page-bottom);
   background-image:
-    radial-gradient(circle at 8% 0%, rgba(16, 185, 129, 0.10), transparent 28%),
-    radial-gradient(circle at 92% 10%, rgba(139, 124, 246, 0.09), transparent 26%),
-    radial-gradient(circle at 50% 100%, rgba(23, 48, 94, 0.06), transparent 32%),
-    linear-gradient(180deg, var(--cream-page-top) 0%, var(--cream-page-bottom) 100%);
+    radial-gradient(circle at 8% 0%, rgba(16, 185, 129, 0.12), transparent 28%),
+    radial-gradient(circle at 92% 10%, rgba(139, 124, 246, 0.10), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(23, 48, 94, 0.08), transparent 32%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-middle) 45%, var(--page-bottom) 100%);
   background-attachment: fixed;
 }
 
@@ -143,17 +138,17 @@ input:focus-visible + .nav-toggle {
   padding: 0 24px;
 }
 
-/* ============ NAVBAR — darker cream glass ============ */
+/* ============ NAVBAR — glass mist, slightly darker than page ============ */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--cream-nav);
+  background: var(--nav-glass);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border-bottom: 1px solid rgba(105, 82, 55, 0.12);
+  border-bottom: 1px solid rgba(23, 48, 94, 0.10);
   box-shadow:
-    0 8px 28px rgba(88, 70, 48, 0.08),
+    0 8px 28px rgba(16, 24, 40, 0.06),
     inset 0 -1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -185,7 +180,6 @@ input:focus-visible + .nav-toggle {
   color: var(--mint-dark);
 }
 
-/* CSS-only placeholder logo mark */
 .masthead-brand::before {
   content: "";
   width: 34px;
@@ -240,8 +234,8 @@ input:focus-visible + .nav-toggle {
 
 .masthead-nav a:hover {
   color: var(--navy-dark);
-  background: rgba(255, 255, 255, 0.48);
-  box-shadow: inset 0 0 0 1px rgba(105, 82, 55, 0.08);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(23, 48, 94, 0.08);
 }
 
 /* ============ MOBILE MENU TOGGLE ============ */
@@ -259,11 +253,15 @@ input:focus-visible + .nav-toggle {
   z-index: 130;
   padding: 8px;
   border-radius: 12px;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  color: var(--navy-dark);
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-toggle:hover {
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(16, 185, 129, 0.22);
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.06);
 }
 
@@ -273,7 +271,8 @@ input:focus-visible + .nav-toggle {
   height: 2px;
   margin: 5px 0;
   border-radius: 2px;
-  background: var(--navy-dark);
+  background: currentColor;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
@@ -295,7 +294,7 @@ main.wrap {
   min-width: 0;
 }
 
-/* ============ SIDEBAR GLASS WIDGETS ============ */
+/* ============ SIDEBAR — white cards ============ */
 .sidebar {
   display: grid;
   gap: 20px;
@@ -304,10 +303,8 @@ main.wrap {
 }
 
 .widget {
-  background: var(--glass-card);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-top: 3px solid var(--widget-accent, var(--mint-line));
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -335,7 +332,7 @@ main.wrap {
 .widget-title {
   margin: 0 0 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(105, 82, 55, 0.10);
+  border-bottom: 1px solid var(--border);
   color: var(--widget-text, var(--mint-dark));
   font-size: var(--fs-widget-title);
   font-weight: 850;
@@ -359,7 +356,7 @@ main.wrap {
   gap: 12px;
   align-items: flex-start;
   padding: 11px 0;
-  border-bottom: 1px solid rgba(105, 82, 55, 0.08);
+  border-bottom: 1px solid var(--border-soft);
   color: inherit;
 }
 
@@ -378,8 +375,8 @@ main.wrap {
   border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgba(105, 82, 55, 0.10);
-  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--border);
+  background: var(--white-soft);
 }
 
 .widget-post-text {
@@ -412,7 +409,7 @@ main.wrap {
   align-items: center;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(105, 82, 55, 0.08);
+  border-bottom: 1px solid var(--border-soft);
   color: var(--text);
   font-size: 0.9rem;
   font-weight: 700;
@@ -446,15 +443,13 @@ main.wrap {
   margin-bottom: 8px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.50);
+  background: var(--lilac-soft);
   border: 1px solid rgba(139, 124, 246, 0.14);
   color: var(--lilac-dark);
   font-size: 0.7rem;
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .kicker:hover {
@@ -485,13 +480,11 @@ main.wrap {
   font-size: 0.9rem;
 }
 
-/* ============ LEAD POST — glass card ============ */
+/* ============ LEAD POST — white card ============ */
 .lead {
   position: relative;
-  background: var(--glass-card-strong);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -591,10 +584,8 @@ main.wrap {
 .row {
   position: relative;
   display: flex;
-  background: var(--glass-card);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -689,13 +680,11 @@ main.wrap {
   margin-top: auto;
 }
 
-/* ============ POST PAGE — glass article card ============ */
+/* ============ POST PAGE — white article card ============ */
 .post {
   position: relative;
-  background: var(--glass-card-strong);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
   padding: clamp(24px, 4vw, 44px);
@@ -713,7 +702,7 @@ main.wrap {
 .post-header {
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(105, 82, 55, 0.10);
+  border-bottom: 1px solid var(--border);
 }
 
 .post-header h1 {
@@ -732,7 +721,7 @@ main.wrap {
 .post-figure img {
   width: 100%;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(105, 82, 55, 0.10);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
 
@@ -821,7 +810,7 @@ main.wrap {
 .post-content blockquote {
   margin: 1.6em 0;
   padding: 16px 20px;
-  background: rgba(16, 185, 129, 0.08);
+  background: var(--mint-soft);
   border-left: 4px solid rgba(16, 185, 129, 0.28);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   color: #1f4a3d;
@@ -831,12 +820,12 @@ main.wrap {
 .post-content img {
   width: 100%;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(105, 82, 55, 0.10);
+  border: 1px solid var(--border);
   margin: 1.5em 0;
 }
 
 .post-content pre {
-  background: rgba(16, 28, 51, 0.92);
+  background: var(--navy-dark);
   color: #e6edf7;
   border-left: 4px solid rgba(16, 185, 129, 0.28);
   padding: 18px 20px;
@@ -846,8 +835,6 @@ main.wrap {
   line-height: 1.6;
   margin: 0 0 1.3em;
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .post-content code {
@@ -866,7 +853,7 @@ main.wrap {
 .post-content hr {
   border: none;
   height: 1px;
-  background: rgba(105, 82, 55, 0.12);
+  background: var(--border);
   margin: 2.2em auto;
   max-width: 140px;
 }
@@ -874,7 +861,7 @@ main.wrap {
 .post-footer {
   margin-top: 40px;
   padding-top: 22px;
-  border-top: 1px solid rgba(105, 82, 55, 0.10);
+  border-top: 1px solid var(--border);
 }
 
 .back-link {
@@ -882,14 +869,11 @@ main.wrap {
   align-items: center;
   padding: 9px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.50);
-  border: 1px solid rgba(23, 48, 94, 0.10);
+  background: var(--navy-soft);
   color: var(--navy);
   font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 800;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .back-link:hover {
@@ -897,7 +881,7 @@ main.wrap {
   color: var(--mint-dark);
 }
 
-/* ============ RELATED POSTS ============ */
+/* ============ RELATED POSTS — white mini cards ============ */
 .related {
   margin-top: 34px;
 }
@@ -932,10 +916,8 @@ main.wrap {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: var(--glass-card);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -984,7 +966,7 @@ main.wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(139, 124, 246, 0.12));
+  background: linear-gradient(135deg, var(--mint-soft), var(--lilac-soft));
   color: var(--navy);
   font-size: 1.15rem;
   font-weight: 850;
@@ -1018,12 +1000,10 @@ main.wrap {
   font-weight: 650;
 }
 
-/* ============ CATEGORY PAGE ============ */
+/* ============ CATEGORY PAGE — white header card ============ */
 .archive-header {
-  background: var(--glass-card-strong);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-top: 3px solid var(--navy-line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
@@ -1046,17 +1026,15 @@ main.wrap {
   font-weight: 650;
 }
 
-/* ============ 404 ============ */
+/* ============ 404 — white card ============ */
 .notfound {
   position: relative;
   max-width: 520px;
   margin: 36px auto;
   padding: 52px 28px;
   text-align: center;
-  background: var(--glass-card-strong);
-  backdrop-filter: blur(14px) saturate(125%);
-  -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border: 1px solid var(--glass-border);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1077,13 +1055,13 @@ main.wrap {
   font-weight: 850;
 }
 
-/* ============ FOOTER — cream glass ============ */
+/* ============ FOOTER — soft glass white ============ */
 .site-footer {
   position: relative;
-  background: rgba(235, 220, 198, 0.72);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(14px) saturate(125%);
   -webkit-backdrop-filter: blur(14px) saturate(125%);
-  border-top: 1px solid rgba(105, 82, 55, 0.12);
+  border-top: 1px solid rgba(23, 48, 94, 0.10);
   padding: 32px 0;
   text-align: center;
   color: var(--muted);
@@ -1126,17 +1104,18 @@ main.wrap {
   }
 }
 
-/* ============ MOBILE MENU ============ */
+/* ============ MOBILE MENU — toggle on RIGHT ============ */
 @media (max-width: 900px) {
   .masthead .wrap {
-    padding-left: 64px;
-    padding-right: 24px;
+    padding-left: 24px;
+    padding-right: 64px;
   }
 
   .nav-toggle {
     display: inline-flex;
     position: absolute;
-    left: 12px;
+    right: 12px;
+    left: auto;
     top: 50%;
     transform: translateY(-50%);
     width: 42px;
@@ -1144,10 +1123,6 @@ main.wrap {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    border: 1px solid rgba(105, 82, 55, 0.12);
-    background: rgba(255, 255, 255, 0.42);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 
   .masthead-nav {
@@ -1161,11 +1136,11 @@ main.wrap {
     gap: 0;
     margin: 0;
     padding: 12px 16px 16px;
-    background: var(--cream-nav-solid);
+    background: var(--nav-glass-strong);
     backdrop-filter: blur(18px) saturate(135%);
     -webkit-backdrop-filter: blur(18px) saturate(135%);
-    border-bottom: 1px solid rgba(105, 82, 55, 0.12);
-    box-shadow: 0 16px 34px rgba(88, 70, 48, 0.12);
+    border-bottom: 1px solid rgba(23, 48, 94, 0.10);
+    box-shadow: 0 16px 34px rgba(16, 24, 40, 0.10);
     transform: translateY(-130%);
     visibility: hidden;
     opacity: 0;
@@ -1179,6 +1154,11 @@ main.wrap {
     transform: translateY(0);
     visibility: visible;
     opacity: 1;
+  }
+
+  .nav-toggle-input:checked ~ .nav-toggle {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(16, 185, 129, 0.24);
   }
 
   .nav-toggle-input:checked ~ .nav-toggle span:nth-child(1) {
@@ -1197,7 +1177,7 @@ main.wrap {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border-bottom: 1px solid rgba(105, 82, 55, 0.08);
+    border-bottom: 1px solid rgba(16, 24, 40, 0.08);
     font-size: 0.94rem;
     color: var(--navy-dark);
   }
@@ -1207,7 +1187,7 @@ main.wrap {
   }
 
   .masthead-nav a:hover {
-    background: rgba(255, 255, 255, 0.50);
+    background: rgba(255, 255, 255, 0.62);
     color: var(--mint-dark);
   }
 }
@@ -1219,12 +1199,12 @@ main.wrap {
   }
 
   .masthead .wrap {
-    padding-left: 58px;
-    padding-right: 16px;
+    padding-left: 16px;
+    padding-right: 58px;
   }
 
   .nav-toggle {
-    left: 10px;
+    right: 10px;
     width: 40px;
     height: 40px;
   }
