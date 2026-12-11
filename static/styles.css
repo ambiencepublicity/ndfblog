@@ -1,19 +1,24 @@
 /* ============================================================
-   THEME 6E — "Cool Mist Glass"
-   Darker mist background · white cards · glass navbar
+   THEME — "Glass Navy Light"
+   Glassy light navy background · dark navy navbar · white cards
    Mint green · lilac · navy blue accents
-   Mobile menu on the right, visible hamburger icon
+   Mobile menu on right with visible mint hamburger lines
    ============================================================ */
 
 :root {
-  /* Background / surfaces */
-  --page-top: #eef3f8;
-  --page-middle: #e3ebf3;
-  --page-bottom: #d8e3ef;
+  /* Glassy light navy page background */
+  --page-top: #f3f8ff;
+  --page-middle: #e8f1fb;
+  --page-bottom: #d9e7f8;
 
-  --nav-glass: rgba(219, 229, 239, 0.78);
-  --nav-glass-strong: rgba(226, 235, 243, 0.94);
+  /* Dark navy glass navbar */
+  --nav-glass: rgba(8, 15, 28, 0.86);
+  --nav-glass-strong: rgba(8, 15, 28, 0.96);
+  --nav-border: rgba(255, 255, 255, 0.10);
+  --nav-text: #f8fafc;
+  --nav-muted: rgba(226, 232, 240, 0.78);
 
+  /* White card surfaces */
   --white: #ffffff;
   --white-soft: #fbfdff;
 
@@ -23,11 +28,12 @@
   --muted: #667085;
 
   /* Borders */
-  --border: #e3eaf2;
+  --border: #e2eaf5;
   --border-soft: rgba(16, 24, 40, 0.08);
 
   /* Mint */
   --mint: #10b981;
+  --mint-bright: #34d399;
   --mint-dark: #059669;
   --mint-soft: rgba(16, 185, 129, 0.10);
   --mint-line: rgba(16, 185, 129, 0.22);
@@ -54,6 +60,7 @@
   --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.05);
   --shadow: 0 10px 26px rgba(16, 24, 40, 0.08);
   --shadow-hover: 0 14px 32px rgba(16, 24, 40, 0.12);
+  --shadow-nav: 0 10px 30px rgba(8, 15, 28, 0.18);
 
   /* Fonts */
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -103,9 +110,10 @@ body {
 
   background-color: var(--page-bottom);
   background-image:
-    radial-gradient(circle at 8% 0%, rgba(16, 185, 129, 0.12), transparent 28%),
-    radial-gradient(circle at 92% 10%, rgba(139, 124, 246, 0.10), transparent 26%),
-    radial-gradient(circle at 50% 100%, rgba(23, 48, 94, 0.08), transparent 32%),
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.78), transparent 30%),
+    radial-gradient(circle at 88% 12%, rgba(139, 124, 246, 0.10), transparent 26%),
+    radial-gradient(circle at 50% 100%, rgba(23, 48, 94, 0.10), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 28%, transparent 48%),
     linear-gradient(180deg, var(--page-top) 0%, var(--page-middle) 45%, var(--page-bottom) 100%);
   background-attachment: fixed;
 }
@@ -138,18 +146,18 @@ input:focus-visible + .nav-toggle {
   padding: 0 24px;
 }
 
-/* ============ NAVBAR — glass mist, slightly darker than page ============ */
+/* ============ NAVBAR — dark navy glass ============ */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 100;
   background: var(--nav-glass);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
-  border-bottom: 1px solid rgba(23, 48, 94, 0.10);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--nav-border);
   box-shadow:
-    0 8px 28px rgba(16, 24, 40, 0.06),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    var(--shadow-nav),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .masthead .wrap {
@@ -168,7 +176,7 @@ input:focus-visible + .nav-toggle {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--navy-dark);
+  color: var(--nav-text);
   font-size: var(--fs-brand);
   font-weight: 850;
   letter-spacing: -0.02em;
@@ -177,7 +185,7 @@ input:focus-visible + .nav-toggle {
 }
 
 .masthead-brand:hover {
-  color: var(--mint-dark);
+  color: var(--mint-bright);
 }
 
 .masthead-brand::before {
@@ -191,23 +199,23 @@ input:focus-visible + .nav-toggle {
     radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.42) 0 7px, transparent 8px),
     linear-gradient(135deg, var(--mint) 0%, var(--lilac) 52%, var(--navy) 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 8px 18px rgba(23, 48, 94, 0.18);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 8px 18px rgba(0, 0, 0, 0.25);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .masthead-brand:hover::before {
   transform: translateY(-1px) rotate(-3deg);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-    0 10px 22px rgba(23, 48, 94, 0.22);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    0 10px 22px rgba(0, 0, 0, 0.30);
 }
 
 .masthead-tagline {
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--muted);
+  color: var(--nav-muted);
   font-size: var(--fs-tagline);
   white-space: nowrap;
   overflow: hidden;
@@ -225,7 +233,7 @@ input:focus-visible + .nav-toggle {
 .masthead-nav a {
   padding: 8px 13px;
   border-radius: 999px;
-  color: var(--muted);
+  color: var(--nav-muted);
   font-size: var(--fs-nav);
   font-weight: 700;
   white-space: nowrap;
@@ -233,9 +241,9 @@ input:focus-visible + .nav-toggle {
 }
 
 .masthead-nav a:hover {
-  color: var(--navy-dark);
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(23, 48, 94, 0.08);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 /* ============ MOBILE MENU TOGGLE ============ */
@@ -253,16 +261,16 @@ input:focus-visible + .nav-toggle {
   z-index: 130;
   padding: 8px;
   border-radius: 12px;
-  color: var(--navy-dark);
-  background: rgba(255, 255, 255, 0.70);
-  border: 1px solid rgba(16, 24, 40, 0.12);
-  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--mint-bright);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-toggle:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(16, 185, 129, 0.22);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.06);
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.32);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.08);
 }
 
 .nav-toggle span {
@@ -271,8 +279,8 @@ input:focus-visible + .nav-toggle {
   height: 2px;
   margin: 5px 0;
   border-radius: 2px;
-  background: currentColor;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  background: var(--mint-bright);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.25);
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
@@ -1055,10 +1063,10 @@ main.wrap {
   font-weight: 850;
 }
 
-/* ============ FOOTER — soft glass white ============ */
+/* ============ FOOTER — light glass white ============ */
 .site-footer {
   position: relative;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.74);
   backdrop-filter: blur(14px) saturate(125%);
   -webkit-backdrop-filter: blur(14px) saturate(125%);
   border-top: 1px solid rgba(23, 48, 94, 0.10);
@@ -1137,10 +1145,10 @@ main.wrap {
     margin: 0;
     padding: 12px 16px 16px;
     background: var(--nav-glass-strong);
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
-    border-bottom: 1px solid rgba(23, 48, 94, 0.10);
-    box-shadow: 0 16px 34px rgba(16, 24, 40, 0.10);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 18px 40px rgba(8, 15, 28, 0.28);
     transform: translateY(-130%);
     visibility: hidden;
     opacity: 0;
@@ -1157,8 +1165,8 @@ main.wrap {
   }
 
   .nav-toggle-input:checked ~ .nav-toggle {
-    background: rgba(255, 255, 255, 0.92);
-    border-color: rgba(16, 185, 129, 0.24);
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
   }
 
   .nav-toggle-input:checked ~ .nav-toggle span:nth-child(1) {
@@ -1177,9 +1185,9 @@ main.wrap {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border-bottom: 1px solid rgba(16, 24, 40, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 0.94rem;
-    color: var(--navy-dark);
+    color: rgba(226, 232, 240, 0.88);
   }
 
   .masthead-nav a:last-child {
@@ -1187,8 +1195,8 @@ main.wrap {
   }
 
   .masthead-nav a:hover {
-    background: rgba(255, 255, 255, 0.62);
-    color: var(--mint-dark);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
   }
 }
 
